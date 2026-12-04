@@ -64,7 +64,32 @@ python main.py
 
 Connect your phone over USB, enable USB debugging, and approve the authorization prompt. Devices appear automatically. Click **Mirror Screen** on a connected device to open its native scrcpy window.
 
-For Wi-Fi devices already connected through ADB, Screenify uses the exact serial reported by ADB, for example `192.168.1.20:5555`. It does not create a second wireless connection or guess a port.
+For Wi-Fi devices already connected through ADB, Screenify uses the exact serial reported by ADB, for example `192.168.1.20:5555`. It does not scan the network, pair devices, or guess a port; the phone must be connected through ADB first.
+
+### Wi-Fi ADB setup
+
+**Android 11+ (Wireless debugging):**
+
+1. Enable **Developer options → Wireless debugging**.
+2. Tap **Pair device with pairing code** and note the IP, pairing port, and code.
+3. On the host:
+   ```bash
+   adb pair PHONE_IP:PAIRING_PORT
+   adb connect PHONE_IP:DEBUG_PORT
+   ```
+4. Confirm the device is listed:
+   ```bash
+   adb devices -l
+   ```
+
+**Older Android (USB required once):**
+
+```bash
+adb tcpip 5555
+adb connect PHONE_IP:5555
+```
+
+Once `adb devices -l` lists the phone, Screenify picks it up on the next refresh. The serial may be `IP:PORT` or an mDNS name such as `adb-..._adb-tls-connect._tcp.`.
 
 ## Mirroring lifecycle
 
@@ -114,7 +139,7 @@ Unsupported options are disabled in the dialog and omitted from the scrcpy comma
 3. Connect the phone over USB and unlock it.
 4. Accept the **Allow USB debugging?** prompt.
 
-Connection type is inferred from ADB's transport identifier: a plain serial means USB, `host:port` means ADB over TCP/IP, and `emulator-N` means an emulator.
+Connection type is inferred from ADB's transport identifier: a plain serial means USB, `host:port` means ADB over TCP/IP, `adb-..._adb-tls-connect._tcp.` means Android wireless debugging, and `emulator-N` means an emulator.
 
 ## Tests
 

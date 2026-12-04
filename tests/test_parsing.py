@@ -90,3 +90,14 @@ def test_connection_type_for_network_serial() -> None:
     )
 
     assert devices[0].connection_type == "Network (ADB over TCP/IP)"
+
+
+def test_connection_type_for_mdns_wireless_debugging_serial() -> None:
+    devices = parse_devices_output(
+        "List of devices attached\n"
+        "adb-27161JF66C1234-d3Kpqa._adb-tls-connect._tcp. device model:Pixel_8 device:shiba transport_id:2\n"
+    )
+
+    assert devices[0].serial == "adb-27161JF66C1234-d3Kpqa._adb-tls-connect._tcp."
+    assert devices[0].status is DeviceStatus.CONNECTED
+    assert devices[0].connection_type == "Wi-Fi (wireless debugging)"

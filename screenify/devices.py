@@ -71,10 +71,13 @@ class Device:
     @property
     def connection_type(self) -> str | None:
         """Infer the transport from ADB's serial format, never from metadata."""
-        if self.serial.startswith("emulator-"):
+        serial = self.serial.lower()
+        if serial.startswith("emulator-"):
             return "Emulator"
         if ":" in self.serial:
             return "Network (ADB over TCP/IP)"
+        if serial.startswith("adb-") or "._adb" in serial or "._tcp" in serial:
+            return "Wi-Fi (wireless debugging)"
         return "USB"
 
 
