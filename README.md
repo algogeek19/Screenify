@@ -82,12 +82,25 @@ For Wi-Fi devices already connected through ADB, Screenify uses the exact serial
    adb devices -l
    ```
 
-**Older Android (USB required once):**
+**Older Android (Android 10 and earlier, including Android 9):**
 
-```bash
-adb tcpip 5555
-adb connect PHONE_IP:5555
-```
+1. Connect USB and authorize the phone.
+2. Find the phone's Wi-Fi IP:
+   ```bash
+   adb shell ip -f inet addr show wlan0
+   ```
+   Or use **Settings → About phone → Status → IP address**.
+3. While USB is still connected, switch ADB to TCP mode:
+   ```bash
+   adb tcpip 5555
+   ```
+4. Unplug USB, then connect over Wi-Fi:
+   ```bash
+   adb connect PHONE_IP:5555
+   adb devices -l
+   ```
+
+Keep the phone and PC on the same Wi-Fi network. After a phone reboot, TCP mode usually resets; reconnect USB and repeat steps 3–4. If port `5555` is unavailable, use another port such as `5556` for both commands.
 
 Once `adb devices -l` lists the phone, Screenify picks it up on the next refresh. The serial may be `IP:PORT` or an mDNS name such as `adb-..._adb-tls-connect._tcp.`.
 
