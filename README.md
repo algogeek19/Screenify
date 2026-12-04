@@ -72,10 +72,10 @@ For Wi-Fi devices already connected through ADB, Screenify uses the exact serial
 
 1. Enable **Developer options → Wireless debugging**.
 2. Tap **Pair device with pairing code** and note the IP, pairing port, and code.
-3. On the host:
+3. On the host, replace the example IP and ports with the values shown on the phone:
    ```bash
-   adb pair PHONE_IP:PAIRING_PORT
-   adb connect PHONE_IP:DEBUG_PORT
+   adb pair 192.168.0.157:PAIRING_PORT
+   adb connect 192.168.0.157:DEBUG_PORT
    ```
 4. Confirm the device is listed:
    ```bash
@@ -94,9 +94,9 @@ For Wi-Fi devices already connected through ADB, Screenify uses the exact serial
    ```bash
    adb tcpip 5555
    ```
-4. Unplug USB, then connect over Wi-Fi:
+4. Unplug USB, then connect over Wi-Fi using the IP from step 2:
    ```bash
-   adb connect PHONE_IP:5555
+   adb connect 192.168.0.157:5555
    adb devices -l
    ```
 
